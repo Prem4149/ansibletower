@@ -1,0 +1,45 @@
+---
+- name: Linux Health Check
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  tasks:
+
+    - name: Display Hostname
+      debug:
+        msg: "Hostname: {{ ansible_hostname }}"
+
+    - name: Display Operating System
+      debug:
+        msg: "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Display IP Address
+      debug:
+        msg: "IP Address: {{ ansible_default_ipv4.address }}"
+
+    - name: Display CPU Count
+      debug:
+        msg: "CPU Cores: {{ ansible_processor_vcpus }}"
+
+    - name: Display Total Memory
+      debug:
+        msg: "Total Memory: {{ ansible_memtotal_mb }} MB"
+
+    - name: Get Uptime
+      shell: uptime -p
+      register: uptime_output
+      changed_when: false
+
+    - name: Display Uptime
+      debug:
+        msg: "{{ uptime_output.stdout }}"
+
+    - name: Get Disk Usage
+      shell: df -h /
+      register: disk_output
+      changed_when: false
+
+    - name: Display Disk Usage
+      debug:
+        msg: "{{ disk_output.stdout_lines }}"
