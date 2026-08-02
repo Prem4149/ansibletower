@@ -1,0 +1,26 @@
+---
+- name: Install Package via AWX Survey
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Display selected package
+      debug:
+        msg: "Installing package {{ package_name }}"
+
+    - name: Install package
+      apt:
+        name: "{{ package_name }}"
+        state: present
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Verify package installation
+      shell: dpkg -l | grep "{{ package_name }}"
+      register: package_status
+      changed_when: false
+
+    - name: Show package status
+      debug:
+        var: package_status.stdout_lines
