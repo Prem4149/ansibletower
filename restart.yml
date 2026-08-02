@@ -1,14 +1,16 @@
 ---
-- name: Check Service Status
+- name: Check Apache Status
   hosts: all
   become: yes
+  gather_facts: false
 
   tasks:
-    - name: Check service status
-      command: systemctl is-active {{ service_name }}
-      register: service_status
+    - name: Check apache2 status
+      command: systemctl is-active apache2
+      register: apache_status
       changed_when: false
+      failed_when: false
 
-    - name: Display status
+    - name: Display apache status
       debug:
-        msg: "Service {{ service_name }} status is {{ service_status.stdout }}"
+        msg: "Apache2 service status is {{ apache_status.stdout }}"
