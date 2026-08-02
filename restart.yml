@@ -1,0 +1,19 @@
+---
+- name: Restart Service
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Restart service
+      service:
+        name: "{{ service_name }}"
+        state: restarted
+
+    - name: Verify service status
+      command: systemctl status {{ service_name }}
+      register: service_output
+      changed_when: false
+
+    - debug:
+        var: service_output.stdout_lines
